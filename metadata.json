@@ -1,0 +1,6 @@
+{
+  "name": "TeXPad Pro — Offline LaTeX Studio & AI Assistant",
+  "description": "Ultra-fast offline LaTeX editor & compiler with AI assistance for Android and Windows. Works 100% offline with PWA support, live instant preview, math palette, and multi-file project management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

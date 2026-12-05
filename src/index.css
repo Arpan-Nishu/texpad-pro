@@ -1,0 +1,185 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/* LaTeX Typography & Paper Preview Styles */
+.latex-paper {
+  font-family: "Nimbus Roman No9 L", "Times New Roman", Times, "STIX Two Text", serif;
+  color: #1a1a1a;
+  background: #ffffff;
+  line-height: 1.6;
+}
+
+.latex-paper h1,
+.latex-paper h2,
+.latex-paper h3,
+.latex-paper h4,
+.latex-paper h5,
+.latex-paper h6 {
+  font-family: inherit;
+  font-weight: bold;
+  color: #111827;
+}
+
+.latex-paper pre,
+.latex-paper code {
+  font-family: "JetBrains Mono", "Fira Code", "Courier New", monospace;
+  font-size: 0.9em;
+}
+
+/* Print to PDF Layout */
+@media print {
+  @page {
+    margin: 0;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  header, aside, .no-print, .editor-panel, .ai-drawer, .status-bar, .toolbar-panel {
+    display: none !important;
+  }
+  .print-only-target {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 2cm !important; /* Standard academic margin */
+    box-shadow: none !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+  .print-letter {
+    size: letter;
+  }
+  .print-a4 {
+    size: A4;
+  }
+  .latex-paper {
+    font-size: 12pt !important; /* Standard print size */
+    line-height: 1.5 !important;
+  }
+}
+
+/* Smooth sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.6);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.9);
+}
+
+/* Code Editor Syntax Highlighting Overlay */
+.editor-textarea,
+.editor-highlight {
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  font-family: "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, monospace !important;
+  line-height: 1.5 !important;
+  tab-size: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.editor-textarea {
+  z-index: 1;
+  color: transparent !important;
+  background: transparent !important;
+  caret-color: currentColor;
+  resize: none;
+  outline: none;
+}
+
+.editor-highlight {
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Dynamic Syntax Highlighting Themes via CSS Variables */
+:root {
+  --syntax-comment: #6272a4;
+  --syntax-keyword: #ff79c6;
+  --syntax-command: #50fa7b;
+  --syntax-punctuation: #f8f8f2;
+  --syntax-operator: #ff79c6;
+  --syntax-string: #f1fa8c;
+  --syntax-number: #bd93f9;
+  --syntax-function: #8be9fd;
+}
+
+.theme-light, .theme-academic-paper {
+  --syntax-comment: #93a1a1;
+  --syntax-keyword: #859900;
+  --syntax-command: #268bd2;
+  --syntax-punctuation: #586e75;
+  --syntax-operator: #859900;
+  --syntax-string: #2aa198;
+  --syntax-number: #d33682;
+  --syntax-function: #b58900;
+}
+
+.theme-nord {
+  --syntax-comment: #4c566a;
+  --syntax-keyword: #81a1c1;
+  --syntax-command: #88c0d0;
+  --syntax-punctuation: #eceff4;
+  --syntax-operator: #81a1c1;
+  --syntax-string: #a3be8c;
+  --syntax-number: #b48ead;
+  --syntax-function: #8fbcbb;
+}
+
+.theme-monokai {
+  --syntax-comment: #75715e;
+  --syntax-keyword: #f92672;
+  --syntax-command: #a6e22e;
+  --syntax-punctuation: #f8f8f2;
+  --syntax-operator: #f92672;
+  --syntax-string: #e6db74;
+  --syntax-number: #ae81ff;
+  --syntax-function: #66d9ef;
+}
+
+.theme-solarized-dark {
+  --syntax-comment: #586e75;
+  --syntax-keyword: #859900;
+  --syntax-command: #268bd2;
+  --syntax-punctuation: #839496;
+  --syntax-operator: #859900;
+  --syntax-string: #2aa198;
+  --syntax-number: #d33682;
+  --syntax-function: #b58900;
+}
+
+.token.comment { color: var(--syntax-comment); font-style: italic; }
+.token.keyword { color: var(--syntax-keyword); font-weight: bold; }
+.token.command { color: var(--syntax-command); font-weight: bold; }
+.token.punctuation { color: var(--syntax-punctuation); }
+.token.operator { color: var(--syntax-operator); }
+.token.string { color: var(--syntax-string); }
+.token.number { color: var(--syntax-number); }
+.token.function { color: var(--syntax-function); }
+.token.selector { color: var(--syntax-keyword); }
+.token.important { color: #ff5555; font-weight: bold; }
+.token.spell-error { 
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #ef4444;
+  color: #ef4444 !important;
+  font-weight: bold;
+}

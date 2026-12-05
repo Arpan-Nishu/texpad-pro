@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100 dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>TeXPad Pro — Offline LaTeX Studio & AI Assistant</title>
+    <meta name="description" content="Ultra-fast offline LaTeX editor & compiler with AI assistance for Android and Windows. Works 100% offline with PWA support, live instant preview, math palette, and multi-file project management." />
+    <meta property="og:title" content="TeXPad Pro — Offline LaTeX Studio & AI Assistant" />
+    <meta property="og:description" content="Ultra-fast offline LaTeX editor & compiler with AI assistance for Android and Windows. Works 100% offline with PWA support, live instant preview, math palette, and multi-file project management." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="TeXPad Pro" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- KaTeX CSS fallback link for instant styling -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoNdYZ9OWTTqu980POknIY9EuvlsHYKUX12hWY" crossorigin="anonymous">
+    <script>
+      // Suppress harmless Vite HMR WebSocket connection warnings in preview
+      window.addEventListener('error', function (e) {
+        if (e.message && e.message.includes('WebSocket')) {
+          e.stopImmediatePropagation();
+        }
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        if (e.reason && (e.reason.message?.includes('WebSocket') || String(e.reason).includes('WebSocket'))) {
+          e.stopImmediatePropagation();
+          e.preventDefault();
+        }
+      });
+    </script>
+  </head>
+  <body class="h-full overflow-hidden select-none antialiased">
+    <div id="root" class="h-full w-full"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
